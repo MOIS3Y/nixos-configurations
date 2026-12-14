@@ -301,7 +301,7 @@
       };
 
       agent = {
-        sidebar_side = "right";
+        threads_sidebar.position = "right";
         dock = "right";
       };
 

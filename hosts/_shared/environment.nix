@@ -95,7 +95,7 @@ in
     ++ lib.optionals (config.desktop.enable && config.services.lact.enable) [
       amdgpu_top
       lact
-      nvtopPackages.amd
+      nvtop
     ]
     ++ lib.optionals (config.desktop.enable && virtualisation.libvirtd.enable) [ virt-manager ];
 

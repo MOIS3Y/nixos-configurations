@@ -11,8 +11,8 @@
 
   home.packages = with pkgs; [
     # AI tools:
-    antigravity-cli
     codex
+    handy
     opencode
 
     # Development Languages:
