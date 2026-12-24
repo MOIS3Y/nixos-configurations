@@ -163,5 +163,141 @@
           esac
         '';
       })
+    ]
+    ++ lib.optionals osConfig.programs.steam.enable [
+      (pkgs.writeShellApplication {
+        name = "game-launcher";
+        bashOptions = [
+          "nounset"
+          "pipefail"
+        ];
+        text = ''
+          unit=""
+          child_pid=""
+          app='Game launcher'
+
+          # Everything after -- belongs to the command.
+          usage() {
+            ${pkgs.coreutils}/bin/cat <<'HELP'
+          Usage: game-launcher [--ps5 | --xbox] -- COMMAND [ARG...]
+                 game-launcher --help
+
+            --xbox  Pass through input unchanged (default).
+            --ps5   Grab the first Sony touchpad until COMMAND exits.
+                    Requires a user systemd session and input device access.
+
+          Examples:
+            game-launcher -- pengvin gui
+            game-launcher --ps5 -- pengvin gui --profile default
+            game-launcher --ps5 -- %command%     (Steam launch options)
+
+          Report failures on stderr and via desktop notifications.
+          Return the command exit status.
+          HELP
+          }
+
+          # Report a failure without relying on a running notification server.
+          # Arguments: a plain text message.
+          report() {
+            printf '%s: %s\n' "$app" "$1" >&2
+            ${pkgs.coreutils}/bin/timeout 3s \
+              ${pkgs.libnotify}/bin/notify-send \
+              --app-name="Game launcher" --icon=input-gaming \
+              -- "$app" "$1" 2>/dev/null || true
+          }
+
+          # Print the first Sony touchpad event node or return 1.
+          find_touchpad() {
+            local name event
+            for name in /sys/class/input/event*/device/name; do
+              [[ -r "$name" && $(<"$name") == *Sony*Touchpad* ]] || continue
+              event=''${name%/device/name}
+              printf '/dev/input/%s\n' "''${event##*/}"
+              return 0
+            done
+            return 1
+          }
+
+          # Grab input outside the Steam runtime.
+          # Globals: unit identifies the service started by this invocation.
+          grab_touchpad() {
+            local device candidate
+            device=$(find_touchpad) || {
+              report 'Connect a DualSense controller or use Xbox mode.'
+              return 1
+            }
+            candidate="game-touchpad-$$-$RANDOM.service"
+            if ! ${pkgs.systemd}/bin/systemd-run --user --quiet --collect \
+                --unit="$candidate" \
+                --property=Type=exec --property=StandardOutput=null \
+                ${pkgs.evtest}/bin/evtest --grab "$device"; then
+              report 'Touchpad service failed. Check the user session.'
+              return 1
+            fi
+            unit=$candidate
+            ${pkgs.coreutils}/bin/sleep 0.2
+            if ! ${pkgs.systemd}/bin/systemctl --user is-active \
+                --quiet "$unit"; then
+              report 'Touchpad grab failed. Check permissions and other grabs.'
+              return 1
+            fi
+          }
+
+          # Release our grab before sending any command failure notification.
+          release_touchpad() {
+            if [[ -n "$unit" ]]; then
+              ${pkgs.systemd}/bin/systemctl --user stop "$unit" \
+                2>/dev/null || true
+              unit=""
+            fi
+          }
+
+          # Forward a signal to the command and exit through the cleanup trap.
+          # Arguments: signal name and conventional shell exit status.
+          on_signal() {
+            if [[ -n "$child_pid" ]]; then
+              kill -s "$1" "$child_pid" 2>/dev/null || true
+            fi
+            exit "$2"
+          }
+
+          # Preserve arguments, stdin and the command exit status.
+          run_command() {
+            local status=0
+            "$@" <&0 &
+            child_pid=$!
+            wait "$child_pid" || status=$?
+            child_pid=""
+            release_touchpad
+            if (( status != 0 )); then
+              report "Command exited with status $status."
+            fi
+            return "$status"
+          }
+
+          # Validate wrapper options before grabbing input.
+          main() {
+            local mode=xbox
+            case "''${1-}" in
+              -h|--help) usage; return 0 ;;
+              --ps5|--xbox) mode=''${1#--}; shift ;;
+            esac
+            if [[ ''${1-} != -- || $# -lt 2 || -z ''${2-} ]]; then
+              usage >&2
+              return 2
+            fi
+            shift
+            app=''${1##*/}
+            trap release_touchpad EXIT
+            trap 'on_signal TERM 143' TERM
+            trap 'on_signal INT 130' INT
+            trap 'on_signal HUP 129' HUP
+            if [[ "$mode" == ps5 ]]; then grab_touchpad || return 1; fi
+            run_command "$@"
+          }
+
+          main "$@"
+        '';
+      })
     ];
 }
