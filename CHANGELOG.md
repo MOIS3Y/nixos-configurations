@@ -2,6 +2,35 @@
 
 All notable changes to this project will be documented in this file.
 
+## [26.12.0] - 2026-12-28
+
+### 🚀 Features
+
+- *(desktop)* Add Handy dictation with a Niri shortcut
+- *(scripts)* Add game launcher with optional DualSense touchpad suppression
+- *(dux)* Generate Catppuccino icons for GTK and Qt
+
+### 🐛 Bug Fixes
+
+- *(scripts)* Detect DualSense touchpads over Bluetooth in game-launcher
+- *(xray)* Migrate workstation VLESS settings and restrict config access
+- *(nix)* Address Pywalfox and Vue LSP failures after updating inputs
+- *(mattermost)* Match the Wayland app ID in Niri and desktop icons
+- *(launcher)* Set Kitty as the default terminal for Yazi and other CLI apps
+- *(xray)* Migrate laptop VLESS outbounds to flat settings
+
+### 🛠️ Configuration
+
+- *(hardware)* Disable OpenRazer pending Leviathan V2 X support
+- *(desktop)* Prune unused packages, services and Niri window rules
+- *(niri)* Use Dux Files for portal dialogs with a GTK fallback
+
+### 🚜 Refactor
+
+- *(flake)* Retire Gliese, Solar and the Nix-on-Droid target
+- *(proxima)* Remove xraymgr and its flake input
+
+
 ## [26.11.1] - 2026-11-16
 
 ### 🚀 Features
