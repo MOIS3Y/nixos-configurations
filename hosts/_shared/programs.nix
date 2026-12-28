@@ -81,6 +81,7 @@ in
 
     niri = {
       enable = lib.lists.elem "niri" cfg.compositors;
+      useNautilus = false;
     };
 
     nix-ld = {

@@ -1,7 +1,7 @@
 # ▀▄▀ █▀▄ █▀▀ ▀
 # █░█ █▄▀ █▄█ ▄
 # -- -- -- -- -
-# Configures XDG Base Directories, default applications, and portals.
+# Configures XDG Base Directories and default applications.
 
 {
   config,
@@ -155,22 +155,6 @@ in
       enable = true;
       associations.added = associations;
       defaultApplications = associations;
-    };
-    # portals:
-    portal = {
-      enable = true;
-      extraPortals = lib.mkForce [
-        pkgs.xdg-desktop-portal-gtk
-        pkgs.xdg-desktop-portal-gnome
-      ];
-      config = {
-        niri = {
-          default = [ "gnome" ];
-        };
-        common = {
-          default = [ "gtk" ];
-        };
-      };
     };
   };
 }

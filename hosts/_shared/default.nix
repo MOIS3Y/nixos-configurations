@@ -23,5 +23,6 @@
     ./systemd.nix
     ./users.nix
     ./virtualisation.nix
+    ./xdg.nix
   ];
 }
