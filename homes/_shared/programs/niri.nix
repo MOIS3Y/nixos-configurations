@@ -231,7 +231,7 @@ in
 
         // Communication: 'chat' workspace
         window-rule {
-          match app-id=r#"^Mattermost$"#
+          match app-id=r#"^Mattermost(\.Desktop)?$"#
           match app-id=r#"^org\.telegram\.desktop$"#
           open-focused true
         }

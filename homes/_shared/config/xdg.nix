@@ -128,6 +128,15 @@ in
 {
   xdg = {
     enable = true;
+
+    # Match the Wayland app ID so Dux Icons also generates a window alias.
+    dataFile."applications/Mattermost.desktop".source =
+      pkgs.runCommand "Mattermost.desktop" { } ''
+        cp ${pkgs.mattermost-desktop}/share/applications/Mattermost.desktop "$out"
+        ${pkgs.desktop-file-utils}/bin/desktop-file-edit \
+          --set-key=StartupWMClass --set-value=Mattermost.Desktop "$out"
+      '';
+
     # xdg-user-dirs:
     userDirs = {
       enable = true;
