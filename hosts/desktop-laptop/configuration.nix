@@ -28,7 +28,7 @@ in
     secrets = {
       "xray/laptop" = {
         path = "/etc/xray/config.json";
-        mode = "0644";
+        mode = "0600";
       };
     };
   };
