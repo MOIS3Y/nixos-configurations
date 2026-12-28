@@ -44,7 +44,6 @@
       jq
       extra.nvchad
       extra.dsb
-      extra.xraymgr
       ncdu
       nitch
       restic
@@ -125,7 +124,6 @@
       extra = {
         nvchad = inputs.nix4nvchad.packages."${pkgs.stdenv.hostPlatform.system}".default;
         dsb = inputs.dsb.packages."${pkgs.stdenv.hostPlatform.system}".default;
-        xraymgr = inputs.xraymgr.packages."${pkgs.stdenv.hostPlatform.system}".default;
       };
     })
   ];

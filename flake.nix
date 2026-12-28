@@ -69,10 +69,6 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    xraymgr = {
-      url = "github:MOIS3Y/xraymgr";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     dsb = {
       url = "github:MOIS3Y/dsb";
       inputs.nixpkgs.follows = "nixpkgs";
