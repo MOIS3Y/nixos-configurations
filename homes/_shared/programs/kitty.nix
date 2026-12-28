@@ -90,7 +90,7 @@ in
       color15 = palette.bright_white;
       # -----------------------
     };
-    # -- [ DMS auto config ] --
+    # -- [ Dux Shell auto config ] --
     # extraConfig = ''
     #   include dank-tabs.conf
     #   include dank-theme.conf

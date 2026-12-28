@@ -22,7 +22,7 @@ The current desktop environment is built around modern Wayland-native tools and 
 | :--- | :--- |
 | **Display Manager** | `greetd` with `mdgreet` |
 | **Compositor** | `Niri` (Scrollable tiling Wayland compositor) |
-| **Desktop Shell** | `Dank Material Shell` (Bar, Control Center, etc.) |
+| **Desktop Shell** | `Dux Shell` (Bar, Control Center, etc.) |
 | **Shell** | `Zsh` |
 | **Terminals** | `Kitty`, `Alacritty` |
 | **File Managers** | `Yazi` (CLI), `Nautilus` (GUI) |

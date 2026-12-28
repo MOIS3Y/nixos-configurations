@@ -12,7 +12,7 @@ Wayland, modern CLI tools, and a unified aesthetic powered by Matugen.
 [![Docs](https://img.shields.io/badge/docs-latest-89b4fa?style=for-the-badge&labelColor=101418)](https://mois3y.github.io/nixos-configurations/)
 ![NixOS](https://img.shields.io/badge/NixOS-unstable-cba6f7?style=for-the-badge&logo=nixos&logoColor=white&labelColor=101418)
 ![Niri](https://img.shields.io/badge/WM-Niri-a6e3a1?style=for-the-badge&labelColor=101418)
-![Shell](https://img.shields.io/badge/Shell-DMS-fab387?style=for-the-badge&labelColor=101418)
+![Shell](https://img.shields.io/badge/Shell-Dux-fab387?style=for-the-badge&labelColor=101418)
 [![License](https://img.shields.io/badge/License-MIT-f38ba8.svg?style=for-the-badge&labelColor=101418)](./LICENSE)
 
 <br>
@@ -29,7 +29,7 @@ Wayland, modern CLI tools, and a unified aesthetic powered by Matugen.
 - **Wayland Native:** Centered around the **Niri** scrollable tiling compositor.
 - **Modern Login:** Lightweight **greetd** paired with a custom Material Design
   greeter — [mdgreet](https://github.com/MOIS3Y/mdgreet).
-- **Dank Material Shell:** A polished desktop shell with a "fresh look" based
+- **Dux Shell:** A polished desktop shell with a "fresh look" based
   on Material Design 3. Comes with "batteries included" and strikes a perfect
   balance between declarative configuration and imperative flexibility.
 - **Dynamic Theming:** Unified Catppuccin Mocha aesthetic powered by
@@ -48,7 +48,7 @@ in the official **[Documentation](https://mois3y.github.io/nixos-configurations/
 - **OS**: [NixOS Unstable](https://nixos.org)
 - **Display Manager**: greetd + [mdgreet](https://github.com/MOIS3Y/mdgreet)
 - **Compositor**: [Niri](https://github.com/niri-wm/niri)
-- **Desktop Shell**: [Dux Shell (DMS)](https://github.com/duxlabs-dev/dux-shell)
+- **Desktop Shell**: [Dux Shell](https://github.com/duxlabs-dev/dux-shell)
 - **Shell**: Zsh
 - **Terminals**: Kitty, Alacritty
 - **Theming**: [Catppuccin Mocha](https://catppuccin.com)

@@ -86,14 +86,14 @@ spawn-sh-at-startup "${pkgs.extra.mdgreet} --config ${
 }"
 ```
 
-### Example C: Desktop Shell (DMS)
+### Example C: Dux Shell
 
-Similarly, **Dux Shell (DMS)** consumes its theme from a JSON file generated from the `custom.dms` set:
+Home Manager writes the `custom.dux` theme to the `dms` configuration directory used by Dux Shell 2.x.
 
 ```nix
-# homes/_shared/programs/dms.nix
+# homes/_shared/programs/dux.nix
 xdg.configFile."dms/themes/${cfg.theme.id}/theme.json".text =
-  builtins.toJSON config.matugen.theme.custom.dms;
+  builtins.toJSON config.matugen.theme.custom.dux;
 ```
 
 ---

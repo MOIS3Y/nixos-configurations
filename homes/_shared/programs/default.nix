@@ -21,7 +21,7 @@
 
     # desktop:
     ./alacritty.nix
-    ./dms.nix
+    ./dux.nix
     ./kitty.nix
     ./mangohud.nix
     ./niri.nix

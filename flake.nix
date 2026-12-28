@@ -22,6 +22,12 @@
     };
 
     # Appearance:
+    # TODO: Drop this input and overlay once nixpkgs ships Dux Icons.
+    # https://github.com/NixOS/nixpkgs/pull/604590
+    dux-icons = {
+      url = "github:duxlabs-dev/dux-icons/v2.2.0";
+      flake = false;
+    };
     distro-grub-themes = {
       url = "github:AdisonCavani/distro-grub-themes";
     };
@@ -47,7 +53,7 @@
       url = "github:MOIS3Y/yandex-music-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    dms-plugin-registry = {
+    dux-plugin-registry = {
       url = "github:duxlabs-dev/dux-plugin-registry";
       inputs.nixpkgs.follows = "nixpkgs";
     };

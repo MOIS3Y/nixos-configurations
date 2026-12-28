@@ -56,15 +56,15 @@ in
       plugins = {
         calculator = {
           enable = true;
-          src = pkgs.extra.dms-plugins.calculator;
+          src = pkgs.extra.dux-plugins.calculator;
         };
         dankActions = {
           enable = true;
-          src = pkgs.extra.dms-plugins.dankActions;
+          src = pkgs.extra.dux-plugins.dankActions;
         };
         quickCapture = {
           enable = true;
-          src = pkgs.extra.dms-plugins.quickCapture;
+          src = pkgs.extra.dux-plugins.quickCapture;
         };
       };
     };

@@ -3,9 +3,14 @@
 # -- -- -- -- -
 # Configures GTK themes, icons, and fonts.
 
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
-  extraCss = ''
+  extraCss = lib.optionalString config.programs.dux.enable ''
     @import url("dank-colors.css");
   '';
 in
@@ -17,7 +22,8 @@ in
       package = pkgs.adw-gtk3;
     };
     iconTheme = {
-      name = "Papirus";
+      name = if config.programs.dux.enable then "Catppuccino-Dux" else "Papirus";
+      # Dux inherits missing icons from Papirus.
       package = pkgs.papirus-icon-theme;
     };
     font = {

@@ -23,7 +23,7 @@ in
       };
       general = {
         live_config_reload = true;
-        # -- [ DMS auto colors ] --
+        # -- [ Dux Shell auto colors ] --
         # import = [
         #   "~/.config/alacritty/dank-theme.toml"
         # ];

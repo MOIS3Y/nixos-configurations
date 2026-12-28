@@ -79,7 +79,7 @@
         "type": "github"
       }
     },
-    "dms-plugin-registry": {
+    "dux-plugin-registry": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
@@ -117,6 +117,23 @@
       "original": {
         "owner": "MOIS3Y",
         "repo": "dsb",
+        "type": "github"
+      }
+    },
+    "dux-icons": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797555090,
+        "narHash": "sha256-zWdjF1x7T/Oz4GzOBOyqBpu+q7NYyIWInw1fzPGAZac=",
+        "owner": "duxlabs-dev",
+        "repo": "dux-icons",
+        "rev": "b376086a7ee1a29facc481ccbba0770f993a9927",
+        "type": "github"
+      },
+      "original": {
+        "owner": "duxlabs-dev",
+        "ref": "v2.2.0",
+        "repo": "dux-icons",
         "type": "github"
       }
     },
@@ -326,8 +343,9 @@
         "assets4nix": "assets4nix",
         "dion-nix": "dion-nix",
         "distro-grub-themes": "distro-grub-themes",
-        "dms-plugin-registry": "dms-plugin-registry",
+        "dux-plugin-registry": "dux-plugin-registry",
         "dsb": "dsb",
+        "dux-icons": "dux-icons",
         "home-manager": "home-manager",
         "matugen-nix": "matugen-nix",
         "mdgreet": "mdgreet",

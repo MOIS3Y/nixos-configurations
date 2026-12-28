@@ -26,7 +26,9 @@ let
   cfg = config.programs.niri;
   homeDir = config.home.homeDirectory;
 
-  dmsIncludes = [
+  # Dux Shell 2.x still uses the dms executable and niri/dms includes.
+  duxCli = "dms";
+  duxIncludes = [
     "binds"
     "colors"
     "cursor"
@@ -36,7 +38,7 @@ let
   mkIncludes =
     fmt:
     concatStringsSep (if fmt == null then " " else "\n") (
-      map (name: if fmt == null then "${name}.kdl" else fmt name) dmsIncludes
+      map (name: if fmt == null then "${name}.kdl" else fmt name) duxIncludes
     );
 
   includes = mkIncludes (name: "include \"dms/${name}.kdl\"");
@@ -59,7 +61,7 @@ in
   options.programs.niri = {
     enable = mkOption {
       type = types.bool;
-      default = true;
+      default = lib.elem "niri" config.desktop.compositors;
       description = "Enable niri config generation.";
     };
     settings = mkOption {
@@ -76,7 +78,6 @@ in
 
   config = {
     programs.niri = {
-      enable = true;
       backup = false;
       settings = ''
         // --- ENVIRONMENT VARIABLES
@@ -288,48 +289,48 @@ in
             spawn "handy" "--toggle-transcription"
           }
           Mod+M repeat=false hotkey-overlay-title="App Launcher: Toggle" {
-            spawn "dms" "ipc" "call" "spotlight" "toggle"
+            spawn "${duxCli}" "ipc" "call" "spotlight" "toggle"
           }
 
           // Security
           Mod+Alt+L hotkey-overlay-title="Lock Screen" {
-            spawn "dms" "ipc" "call" "lock" "lock"
+            spawn "${duxCli}" "ipc" "call" "lock" "lock"
           }
 
           // Audio Control
           XF86AudioRaiseVolume allow-when-locked=true {
-            spawn "dms" "ipc" "call" "audio" "increment" "10"
+            spawn "${duxCli}" "ipc" "call" "audio" "increment" "10"
           }
           XF86AudioLowerVolume allow-when-locked=true {
-            spawn "dms" "ipc" "call" "audio" "decrement" "10"
+            spawn "${duxCli}" "ipc" "call" "audio" "decrement" "10"
           }
           XF86AudioMute allow-when-locked=true {
-            spawn "dms" "ipc" "call" "audio" "mute"
+            spawn "${duxCli}" "ipc" "call" "audio" "mute"
           }
           XF86AudioMicMute allow-when-locked=true {
-            spawn "dms" "ipc" "call" "mic" "mute"
+            spawn "${duxCli}" "ipc" "call" "mic" "mute"
           }
 
           // Media Control
           XF86AudioPlay allow-when-locked=true {
-            spawn "dms" "ipc" "call" "mpris" "playPause"
+            spawn "${duxCli}" "ipc" "call" "mpris" "playPause"
           }
           XF86AudioStop allow-when-locked=true {
-            spawn "dms" "ipc" "call" "mpris" "stop"
+            spawn "${duxCli}" "ipc" "call" "mpris" "stop"
           }
           XF86AudioPrev allow-when-locked=true {
-            spawn "dms" "ipc" "call" "mpris" "previous"
+            spawn "${duxCli}" "ipc" "call" "mpris" "previous"
           }
           XF86AudioNext allow-when-locked=true {
-            spawn "dms" "ipc" "call" "mpris" "next"
+            spawn "${duxCli}" "ipc" "call" "mpris" "next"
           }
 
           // Brightness Control
           XF86MonBrightnessUp allow-when-locked=true {
-            spawn "dms" "ipc" "call" "brightness" "increment" "10" ""
+            spawn "${duxCli}" "ipc" "call" "brightness" "increment" "10" ""
           }
           XF86MonBrightnessDown allow-when-locked=true {
-            spawn "dms" "ipc" "call" "brightness" "decrement" "10" ""
+            spawn "${duxCli}" "ipc" "call" "brightness" "decrement" "10" ""
           }
 
           // Layout & Windows
@@ -451,8 +452,8 @@ in
           Mod+Shift+Equal { set-window-height "+10%"; }
 
           // Screenshots
-          Print      { spawn "dms" "screenshot"; }
-          Mod+Print  { spawn-sh "dms screenshot --stdout | swappy -f -"; }
+          Print      { spawn "${duxCli}" "screenshot"; }
+          Mod+Print  { spawn-sh "${duxCli} screenshot --stdout | swappy -f -"; }
           Ctrl+Print { screenshot-screen; }
           Alt+Print  { screenshot-window; }
         }
@@ -464,22 +465,22 @@ in
 
         hotkey-overlay { skip-at-startup; }
 
-        // --- DANK MATERIAL SHELL (DMS)
+        // --- DUX SHELL
 
         ${includes}
       '';
     };
 
-    # Activation script to handle DMS files and config copy/backup
+    # Activation script to handle Dux Shell files and config copy/backup
     home.activation.niri-setup = mkIf cfg.enable (
       lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        setup_dms() {
-          local dms_dir="${homeDir}/.config/niri/dms"
-          $DRY_RUN_CMD mkdir -p $VERBOSE_ARG "$dms_dir"
+        setup_dux() {
+          local dux_dir="${homeDir}/.config/niri/dms"
+          $DRY_RUN_CMD mkdir -p $VERBOSE_ARG "$dux_dir"
 
           for f in ${mkIncludes null}; do
-            if [ ! -f "$dms_dir/$f" ]; then
-              $DRY_RUN_CMD touch $VERBOSE_ARG "$dms_dir/$f"
+            if [ ! -f "$dux_dir/$f" ]; then
+              $DRY_RUN_CMD touch $VERBOSE_ARG "$dux_dir/$f"
             fi
           done
         }
@@ -502,7 +503,7 @@ in
           $DRY_RUN_CMD chmod $VERBOSE_ARG +w "$dst_path"
         }
 
-        setup_dms
+        setup_dux
         backup_and_install_config
       ''
     );

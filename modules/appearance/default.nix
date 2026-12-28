@@ -15,9 +15,9 @@
     mode = lib.mkDefault "dark";
 
     customColors = {
-      # DMS JSON export target:
-      # builtins.toJSON config.matugen.theme.custom.dms
-      dms = {
+      # Dux Shell JSON export target:
+      # builtins.toJSON config.matugen.theme.custom.dux
+      dux = {
         id = "catppuccino";
         name = "Catppuccino";
         version = "1.0.0";
