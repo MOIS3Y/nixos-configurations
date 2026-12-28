@@ -16,7 +16,6 @@ While I use custom abstractions to keep the host configurations clean, everythin
 The `modules` directory contains shared configurations that define custom options. These options act as a "public API" for each host, wrapping complex logic into simple toggles.
 
 - **Desktop Modules:** Settings for compositors, display managers, and gaming.
-- **Android Modules:** Configurations for `nix-on-droid`.
 
 ---
 

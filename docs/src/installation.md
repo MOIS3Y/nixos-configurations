@@ -116,7 +116,7 @@ Enable flakes and run the installation. Ensure your `boot.loader.grub.device` po
 
 ```console
 export NIX_CONFIG="experimental-features = nix-command flakes"
-nixos-install --flake github:MOIS3Y/nixos-configurations#gliese
+nixos-install --flake github:MOIS3Y/nixos-configurations#proxima
 ```
 
 ### 5. Post-Install

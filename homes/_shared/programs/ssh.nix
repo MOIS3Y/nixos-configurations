@@ -80,13 +80,6 @@ let
         Port = 2222;
         HostName = "git.zhukovsky.me";
       };
-      "gliese" = {
-        User = "admvps";
-        IdentityFile = config.sops.secrets."ssh/private-keys/self/gliese".path;
-        IdentitiesOnly = "yes";
-        Port = 22;
-        HostName = "gliese.zhukovsky.me";
-      };
       "lyra" = {
         User = "admvps";
         IdentityFile = config.sops.secrets."ssh/private-keys/self/lyra".path;
@@ -101,26 +94,12 @@ let
         Port = 22;
         HostName = "proxima.zhukovsky.me";
       };
-      "solar" = {
-        User = "admvps";
-        IdentityFile = config.sops.secrets."ssh/private-keys/self/solar".path;
-        IdentitiesOnly = "yes";
-        Port = 22;
-        HostName = "solar.zhukovsky.me";
-      };
       "polaris" = {
         User = "admvps";
         IdentityFile = "${config.home.homeDirectory}/.ssh/self/polaris";
         IdentitiesOnly = "yes";
         Port = 22;
         HostName = "polaris.zhukovsky.me";
-      };
-      "pixel" = {
-        User = "nix-on-droid";
-        IdentityFile = config.sops.secrets."ssh/private-keys/self/pixel".path;
-        IdentitiesOnly = "yes";
-        Port = 8022;
-        HostName = "pixel.zhukovsky.me";
       };
       # add more stepan matchers here ...
     };

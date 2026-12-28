@@ -21,13 +21,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Platforms:
-    nix-on-droid = {
-      url = "github:nix-community/nix-on-droid";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
-    };
-
     # Appearance:
     distro-grub-themes = {
       url = "github:AdisonCavani/distro-grub-themes";
@@ -91,7 +84,6 @@
       self,
       nixpkgs,
       home-manager,
-      nix-on-droid,
       ...
     }@inputs:
     let
@@ -173,28 +165,6 @@
         };
         # vps:
         # -- -- -- -- -- -- -- --
-        gliese = lib.nixosSystem {
-          specialArgs = {
-            inherit system inputs;
-          };
-          modules = [
-            ./hosts/vps-gliese/configuration.nix
-            home-manager.nixosModules.home-manager
-            {
-              home-manager = {
-                extraSpecialArgs = {
-                  inherit system inputs;
-                };
-                backupFileExtension = "backup";
-                useGlobalPkgs = true;
-                useUserPackages = true;
-                users = {
-                  admvps = ./homes/admvps/home.nix;
-                };
-              };
-            }
-          ];
-        };
         lyra = lib.nixosSystem {
           specialArgs = {
             inherit system inputs;
@@ -261,53 +231,6 @@
             }
           ];
         };
-        solar = lib.nixosSystem {
-          specialArgs = {
-            inherit system inputs;
-          };
-          modules = [
-            ./hosts/vps-solar/configuration.nix
-            home-manager.nixosModules.home-manager
-            {
-              home-manager = {
-                extraSpecialArgs = {
-                  inherit system inputs;
-                };
-                backupFileExtension = "backup";
-                useGlobalPkgs = true;
-                useUserPackages = true;
-                users = {
-                  admvps = ./homes/admvps/home.nix;
-                };
-              };
-            }
-          ];
-        };
-      };
-      # ! -- -- -- -- -- Android -- -- -- -- -- ! #
-      nixOnDroidConfigurations = {
-        # primary
-        # -- -- -- --
-        pixel = nix-on-droid.lib.nixOnDroidConfiguration {
-          modules = [
-            ./hosts/phone-pixel/nix-on-droid.nix
-          ];
-          # for nix-on-droid:
-          extraSpecialArgs = {
-            inherit inputs;
-            home-config = {
-              config = ./homes/nix-on-droid/home.nix;
-              backupFileExtension = "hm-bak";
-              useGlobalPkgs = true;
-              # for hm:
-              extraSpecialArgs = { inherit inputs; };
-            };
-          };
-          pkgs = import nixpkgs {
-            system = "aarch64-linux";
-            config.allowUnfree = true;
-          };
-        };
       };
       # ! -- -- -- -- -- DevShells -- -- -- -- !
       devShells.${system} = {
@@ -322,32 +245,12 @@
       checks.${system} =
         let
           pkgs = nixpkgs.legacyPackages.${system};
-          mkEval =
-            name: drv:
+          checkHost =
+            name: host:
             pkgs.runCommand "check-${name}" {
-              _trigger = builtins.typeOf drv;
+              _trigger = builtins.typeOf host.config.system.build.toplevel;
             } "touch $out";
-
-          # List of NixOS hosts to check
-          hosts = [
-            "laptop"
-            "workstation"
-            "allsave"
-            "gliese"
-            "lyra"
-            "polaris"
-            "proxima"
-            "solar"
-          ];
         in
-        (builtins.listToAttrs (
-          map (name: {
-            inherit name;
-            value = mkEval name self.nixosConfigurations.${name}.config.system.build.toplevel;
-          }) hosts
-        ))
-        // {
-          pixel = mkEval "pixel" self.nixOnDroidConfigurations.pixel.activationPackage;
-        };
+        lib.mapAttrs checkHost self.nixosConfigurations;
     };
 }
