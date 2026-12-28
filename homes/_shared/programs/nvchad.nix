@@ -27,7 +27,9 @@
         vscode-langservers-extracted
         rust-analyzer
         typescript-language-server
-        vue-language-server
+        # TODO: Recheck after nixpkgs updates. Re-enable once the Vue LSP
+        # drops insecure pnpm 11.27.0 (CVE-2026-151531, CVE-2026-151532).
+        # vue-language-server
         vala-language-server
         nixd
         (python3.withPackages (

@@ -49,7 +49,9 @@ in
       gnome-calculator
       libnotify
       pavucontrol
-      pywalfox-native
+      # TODO: Drop the override once nixpkgs matches the Python package name.
+      # https://github.com/NixOS/nixpkgs/issues/608011
+      (pywalfox-native.overridePythonAttrs { pname = "pywalfox"; })
       xdg-utils
       xwayland-satellite
       cursor.package # ! required for mdgreet
