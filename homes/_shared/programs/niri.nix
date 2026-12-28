@@ -219,10 +219,8 @@ in
           open-focused true
         }
 
-        // Media Players: Translucency and Blur
+        // Amberol: Translucency and Blur
         window-rule {
-          match app-id=r#"^feishin$"#
-          match app-id=r#"^space\.rirusha\.Cassette$"#
           match app-id=r#"^io\.bassi\.Amberol$"#
           opacity 0.9
           background-effect {

@@ -97,24 +97,13 @@ in
       };
     };
 
-    dleyna = {
-      enable = lib.mkDefault config.desktop.enable;
-    };
-
     fstrim = {
       enable = true;
     };
 
-    geoclue2 = {
-      enable = lib.mkDefault config.desktop.enable;
-      enableDemoAgent = lib.mkDefault false;
-    };
-
     gnome = {
       at-spi2-core.enable = lib.mkDefault config.desktop.enable;
-      sushi.enable = lib.mkDefault config.desktop.enable;
       gnome-keyring.enable = config.services.desktopManager.gnome.enable;
-      localsearch.enable = lib.mkDefault config.desktop.enable;
     };
 
     greetd = {

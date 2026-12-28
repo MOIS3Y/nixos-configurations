@@ -19,7 +19,6 @@
     (lua.withPackages (ps: with ps; [ luarocks ]))
     nodejs_26
     (python3.withPackages (ps: with ps; [ pip ]))
-    poetry
     uv
 
     # Development Rust Env (for quick use without nix develop or shell):
@@ -30,24 +29,16 @@
     rustfmt
 
     # Development Tools:
-    freecad-wayland
-    gettext
     gimp
     gnumake
     inkscape
-    insomnia
-    sassc
-    sqlitebrowser
 
     # Media:
     amberol
-    cassette
     celluloid
     delfin
     extra.yandex-music-nix
-    feishin
     imv
-    shotwell
     transmission_4-gtk
     tremotesf
     vlc
@@ -67,9 +58,5 @@
     extra.dion-nix
     mattermost-desktop
     telegram-desktop
-
-    # Wine:
-    wine
-    winetricks
   ];
 }

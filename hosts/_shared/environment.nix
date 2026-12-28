@@ -19,7 +19,6 @@ in
     [
       # common:
       bottom
-      cmatrix
       curl
       dnsutils
       docker-compose
@@ -29,7 +28,6 @@ in
       jq
       lm_sensors
       ncdu
-      fastfetch
       nitch
       nmap
       ntfs3g
@@ -37,18 +35,15 @@ in
       rsync
       ripgrep
       tree
-      tty-clock
       wget
       unzip
     ]
     # optional:
     ++ lib.optionals config.desktop.enable [
-      appimage-run
       adwaita-icon-theme # ! required for most gnome apps
       dux-calendar
       dux-files
       dux-gop
-      evince
       file-roller
       firefox
       gnome-calculator
@@ -92,11 +87,7 @@ in
         '')
       ]
     )
-    ++ lib.optionals (config.desktop.enable && config.services.lact.enable) [
-      amdgpu_top
-      lact
-      nvtop
-    ]
+    ++ lib.optionals (config.desktop.enable && config.services.lact.enable) [ lact ]
     ++ lib.optionals (config.desktop.enable && virtualisation.libvirtd.enable) [ virt-manager ];
 
   environment.shells = [
