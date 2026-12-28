@@ -208,10 +208,13 @@
 
           # Print the first Sony touchpad event node or return 1.
           find_touchpad() {
-            local name event
-            for name in /sys/class/input/event*/device/name; do
-              [[ -r "$name" && $(<"$name") == *Sony*Touchpad* ]] || continue
-              event=''${name%/device/name}
+            local event
+            for event in /sys/class/input/event*; do
+              # Bluetooth names can omit Sony. The vendor ID is stable.
+              [[ -r "$event/device/name" ]] || continue
+              [[ $(<"$event/device/name") == *Touchpad* ]] || continue
+              [[ -r "$event/device/id/vendor" ]] || continue
+              [[ $(<"$event/device/id/vendor") == 054c ]] || continue
               printf '/dev/input/%s\n' "''${event##*/}"
               return 0
             done
