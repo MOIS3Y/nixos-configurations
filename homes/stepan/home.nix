@@ -16,6 +16,7 @@
   home = {
     username = "stepan";
     homeDirectory = "/home/stepan";
+    sessionVariables.TERMINAL = "kitty";
   };
 
   # ? inherit host configuration
