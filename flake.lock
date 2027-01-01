@@ -79,26 +79,6 @@
         "type": "github"
       }
     },
-    "dux-plugin-registry": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798407642,
-        "narHash": "sha256-8czy0LFHgA0lcA1/8J7zD7M611abEKl703/xc8OcPX8=",
-        "owner": "duxlabs-dev",
-        "repo": "dux-plugin-registry",
-        "rev": "199061df5ad7aa843b128b7b14c690091d4092e8",
-        "type": "github"
-      },
-      "original": {
-        "owner": "duxlabs-dev",
-        "repo": "dux-plugin-registry",
-        "type": "github"
-      }
-    },
     "dsb": {
       "inputs": {
         "flake-utils": "flake-utils_2",
@@ -134,6 +114,26 @@
         "owner": "duxlabs-dev",
         "ref": "v2.2.0",
         "repo": "dux-icons",
+        "type": "github"
+      }
+    },
+    "dux-plugin-registry": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798555245,
+        "narHash": "sha256-/JFXGPg5SwDd0vIKhfZ37jNd2ogRJpK76Up+p5/AAJ0=",
+        "owner": "duxlabs-dev",
+        "repo": "dux-plugin-registry",
+        "rev": "e329e8c754fe6abc4d8a51acf891c32ce2ff7c3d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "duxlabs-dev",
+        "repo": "dux-plugin-registry",
         "type": "github"
       }
     },
@@ -343,9 +343,9 @@
         "assets4nix": "assets4nix",
         "dion-nix": "dion-nix",
         "distro-grub-themes": "distro-grub-themes",
-        "dux-plugin-registry": "dux-plugin-registry",
         "dsb": "dsb",
         "dux-icons": "dux-icons",
+        "dux-plugin-registry": "dux-plugin-registry",
         "home-manager": "home-manager",
         "matugen-nix": "matugen-nix",
         "mdgreet": "mdgreet",
