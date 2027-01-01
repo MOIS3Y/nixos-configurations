@@ -79,26 +79,6 @@
         "type": "github"
       }
     },
-    "dux-plugin-registry": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798407642,
-        "narHash": "sha256-8czy0LFHgA0lcA1/8J7zD7M611abEKl703/xc8OcPX8=",
-        "owner": "duxlabs-dev",
-        "repo": "dux-plugin-registry",
-        "rev": "199061df5ad7aa843b128b7b14c690091d4092e8",
-        "type": "github"
-      },
-      "original": {
-        "owner": "duxlabs-dev",
-        "repo": "dux-plugin-registry",
-        "type": "github"
-      }
-    },
     "dsb": {
       "inputs": {
         "flake-utils": "flake-utils_2",
@@ -134,6 +114,26 @@
         "owner": "duxlabs-dev",
         "ref": "v2.2.0",
         "repo": "dux-icons",
+        "type": "github"
+      }
+    },
+    "dux-plugin-registry": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798407642,
+        "narHash": "sha256-8czy0LFHgA0lcA1/8J7zD7M611abEKl703/xc8OcPX8=",
+        "owner": "duxlabs-dev",
+        "repo": "dux-plugin-registry",
+        "rev": "199061df5ad7aa843b128b7b14c690091d4092e8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "duxlabs-dev",
+        "repo": "dux-plugin-registry",
         "type": "github"
       }
     },
@@ -307,11 +307,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1798271609,
-        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
+        "lastModified": 1798465808,
+        "narHash": "sha256-5MIUMnEVzI7fB5zVYtp7fVQCyDzDlwexov826oEZs/E=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "08188e72276848880a783b2a36619fe3766f3173",
+        "rev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
         "type": "github"
       },
       "original": {
@@ -343,9 +343,9 @@
         "assets4nix": "assets4nix",
         "dion-nix": "dion-nix",
         "distro-grub-themes": "distro-grub-themes",
-        "dux-plugin-registry": "dux-plugin-registry",
         "dsb": "dsb",
         "dux-icons": "dux-icons",
+        "dux-plugin-registry": "dux-plugin-registry",
         "home-manager": "home-manager",
         "matugen-nix": "matugen-nix",
         "mdgreet": "mdgreet",
