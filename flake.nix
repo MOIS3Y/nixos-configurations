@@ -25,7 +25,7 @@
     # TODO: Drop this input and overlay once nixpkgs ships Dux Icons.
     # https://github.com/NixOS/nixpkgs/pull/604590
     dux-icons = {
-      url = "github:duxlabs-dev/dux-icons/v2.2.0";
+      url = "github:duxlabs-dev/dux-icons/v2.2.1";
       flake = false;
     };
     distro-grub-themes = {
